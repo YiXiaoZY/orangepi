@@ -17,7 +17,7 @@ import paramiko
 
 HOST = os.environ.get("PI_HOST", "10.71.111.195")
 USER = os.environ.get("PI_USER", "orangepi")
-PASSWORD = os.environ.get("PI_PASSWORD", "orangepi")
+PASSWORD = os.environ.get("PI_PASSWORD")
 REMOTE_DIR = os.environ.get("PI_PROJECT", "/home/orangepi/Downloads/te")
 PC_SERVER = os.environ.get("PC_SERVER", "http://10.71.111.243:8765")
 
@@ -61,6 +61,8 @@ def connect() -> paramiko.SSHClient:
             return client
     except paramiko.SSHException:
         pass
+    if not PASSWORD:
+        sys.exit("密钥登录不可用，请先设置环境变量 PI_PASSWORD（香橙派 SSH 密码）")
     client.connect(HOST, username=USER, password=PASSWORD, timeout=15)
     return client
 

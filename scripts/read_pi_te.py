@@ -1,14 +1,19 @@
+import os
+import sys
+
 import paramiko
 
 HOST = "10.71.111.195"
 USER = "orangepi"
-PASSWORD = "orangepi"
+PASSWORD = os.environ.get("PI_PASSWORD")
 ROOT = "/home/orangepi/Downloads/te"
 
 TEXT_EXTS = {".py", ".sh", ".md", ".txt", ".log"}
 
 
 def main():
+    if not PASSWORD:
+        sys.exit("请先设置环境变量 PI_PASSWORD（香橙派 SSH 密码）")
     client = paramiko.SSHClient()
     client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
     client.connect(HOST, username=USER, password=PASSWORD, timeout=15)

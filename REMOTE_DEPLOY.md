@@ -108,7 +108,7 @@ python3 -m security.remote_client --server http://10.71.111.88:8765 --camera --d
 
 ```bash
 ssh orangepi@10.71.111.195
-# 密码: orangepi
+# 输入你自己设置的密码；使用 scripts/ 下的脚本时，用环境变量 PI_PASSWORD 传入
 ```
 
 NoMachine（端口 4000）用于远程桌面；SSH（端口 22）用于命令行。
